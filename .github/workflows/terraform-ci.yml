@@ -27,18 +27,15 @@ jobs:
 
       - name: Terraform Format Check
         run: terraform fmt -check -recursive -diff
-        continue-on-error: true
 
       - name: Setup TFLint
         uses: terraform-linters/setup-tflint@v4
 
       - name: Run TFLint
         run: tflint --recursive
-        continue-on-error: true
 
       - name: Run Checkov
         uses: bridgecrewio/checkov-action@v12
         with:
           directory: .
           framework: terraform
-          soft_fail: true
