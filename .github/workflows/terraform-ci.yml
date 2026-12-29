@@ -25,18 +25,17 @@ jobs:
         with:
           terraform_version: 1.9.8
 
-      - name: Terraform Format Check
+      - name: Terraform Format Check (blocking)
         run: terraform fmt -check -recursive -diff
-        continue-on-error: true
 
       - name: Setup TFLint
         uses: terraform-linters/setup-tflint@v4
 
-      - name: Run TFLint
+      - name: Run TFLint (advisory until unused blueprint declarations are cleaned up)
         run: tflint --recursive
         continue-on-error: true
 
-      - name: Run Checkov
+      - name: Run Checkov (advisory)
         uses: bridgecrewio/checkov-action@v12
         with:
           directory: .
